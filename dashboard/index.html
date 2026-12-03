@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"></div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="tagline">Protocols that record no token yet, ranked by what a launch would be worth — and how to farm each one.</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+<section class="model-strip" id="model-strip"></section>
+<nav class="tabs" id="tabs">
+  <button type="button" data-tab="board" class="tab active">The board</button>
+  <button type="button" data-tab="live" class="tab">Already trading</button>
+</nav>
+<main id="app" aria-busy="true"></main>
+<footer class="foot">
+  <p>Implied value is this radar's own claim, computed from the snapshot's figures alone. It is not a prediction that any protocol will issue a token, or when. A protocol is described as recording no token because that is what the snapshot's record shows.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

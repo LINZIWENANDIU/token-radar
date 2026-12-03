@@ -1,0 +1,121 @@
+/* Token Launch Radar — a dark instrument panel. One accent for value, one for the watchlist. */
+:root {
+  --bg: #0b1118;
+  --panel: #111a24;
+  --panel-2: #16222f;
+  --line: #243444;
+  --ink: #e8eef4;
+  --muted: #93a5b5;
+  --faint: #5f7488;
+  --value: #f2b33d;
+  --watch: #3ec98f;
+  --down: #e0655f;
+  --up: #3ec98f;
+  --radius: 10px;
+  --mono: "SF Mono", "Cascadia Mono", Consolas, "Roboto Mono", monospace;
+}
+* { box-sizing: border-box; }
+html { color-scheme: dark; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+.masthead {
+  display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end; justify-content: space-between;
+  padding: 26px 28px 18px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, #0e1620, var(--bg));
+}
+.brand { display: flex; gap: 16px; align-items: center; }
+.brand-mark {
+  width: 46px; height: 46px; border-radius: 50%; flex: none;
+  border: 2px solid var(--value);
+  background:
+    radial-gradient(circle at 50% 50%, var(--value) 0 3px, transparent 4px),
+    conic-gradient(from 210deg, rgba(242,179,61,.5), transparent 26%),
+    radial-gradient(circle at 50% 50%, transparent 0 12px, rgba(242,179,61,.35) 13px 14px, transparent 15px),
+    radial-gradient(circle at 50% 50%, transparent 0 20px, rgba(242,179,61,.2) 21px 22px, transparent 23px);
+}
+h1 { margin: 0; font-size: 27px; letter-spacing: .2px; }
+.tagline { margin: 3px 0 0; color: var(--muted); max-width: 560px; }
+.stats { display: flex; gap: 10px; flex-wrap: wrap; }
+.stat {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 8px 14px; min-width: 108px;
+}
+.stat b { display: block; font-size: 19px; font-family: var(--mono); font-weight: 600; }
+.stat span { color: var(--faint); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.model-strip {
+  padding: 12px 28px; color: var(--muted); font-size: 13.5px;
+  border-bottom: 1px solid var(--line); background: var(--panel);
+}
+.model-strip b { color: var(--ink); }
+.model-strip .formula { font-family: var(--mono); color: var(--value); }
+.tabs { display: flex; gap: 8px; padding: 14px 28px 0; }
+.tab {
+  background: var(--panel); color: var(--muted); border: 1px solid var(--line);
+  border-bottom: none; border-radius: 8px 8px 0 0; padding: 8px 18px; font-size: 14px; cursor: pointer;
+}
+.tab.active { color: var(--ink); background: var(--panel-2); border-color: var(--value); }
+main { padding: 0 28px 10px; }
+.controls {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  background: var(--panel-2); border: 1px solid var(--line); border-radius: 0 var(--radius) var(--radius) var(--radius);
+  padding: 14px 16px; margin-bottom: 0;
+}
+.controls label { color: var(--faint); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; display: grid; gap: 4px; }
+.controls input[type="search"], .controls select {
+  background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 7px;
+  padding: 7px 10px; font-size: 14px; min-width: 150px;
+}
+.controls .check { display: flex; gap: 7px; align-items: center; text-transform: none; letter-spacing: 0; font-size: 14px; color: var(--ink); padding-top: 16px; }
+.controls .count { margin-left: auto; color: var(--muted); font-family: var(--mono); font-size: 13px; padding-top: 16px; }
+table.board { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-top: none; }
+table.board th, table.board td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; }
+table.board thead th {
+  color: var(--faint); font-size: 12px; text-transform: uppercase; letter-spacing: .06em;
+  background: var(--panel); position: sticky; top: 0; cursor: pointer; user-select: none; white-space: nowrap;
+}
+table.board thead th.sorted { color: var(--value); }
+table.board tbody tr { cursor: pointer; }
+table.board tbody tr:hover { background: var(--panel-2); }
+td.num, th.num { text-align: right; font-family: var(--mono); font-size: 13.5px; }
+td.rank { font-family: var(--mono); color: var(--faint); }
+td.value { color: var(--value); font-weight: 600; }
+.pname { font-weight: 600; }
+.pslug { color: var(--faint); font-family: var(--mono); font-size: 12px; }
+.badge {
+  display: inline-block; margin-left: 8px; padding: 1px 7px; border-radius: 20px; font-size: 11px;
+  color: #06281a; background: var(--watch); font-weight: 700; vertical-align: 2px;
+}
+.badge.early { background: #2c3e50; color: var(--muted); }
+.pos { color: var(--up); } .neg { color: var(--down); }
+.chains { color: var(--muted); font-size: 13px; }
+.detail {
+  background: var(--panel); border: 1px solid var(--value); border-radius: var(--radius);
+  padding: 20px 22px; margin: 16px 0;
+}
+.detail h2 { margin: 0 0 2px; font-size: 22px; }
+.detail .sub { color: var(--muted); margin: 0 0 14px; }
+.detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.kv { background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; }
+.kv span { display: block; color: var(--faint); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; }
+.kv b { font-family: var(--mono); font-size: 16px; font-weight: 600; }
+.kv b.gold { color: var(--value); }
+.mult-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-family: var(--mono); font-size: 14px; margin: 4px 0 16px; }
+.mult { background: var(--bg); border: 1px solid var(--line); border-radius: 7px; padding: 5px 10px; }
+.mult small { display: block; color: var(--faint); font-family: inherit; font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; }
+.mult.op { border: none; background: none; color: var(--faint); padding: 0 2px; }
+.detail h3 { margin: 14px 0 8px; font-size: 16px; }
+ol.steps { margin: 0; padding-left: 22px; }
+ol.steps li { margin-bottom: 9px; color: #cdd9e3; }
+.backlink { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 7px; padding: 6px 12px; cursor: pointer; margin-bottom: 12px; }
+.foot { padding: 16px 28px 30px; color: var(--faint); font-size: 13px; max-width: 900px; }
+.empty { padding: 34px; text-align: center; color: var(--muted); background: var(--panel); border: 1px solid var(--line); }
+@media (max-width: 760px) {
+  .masthead, main, .tabs { padding-left: 14px; padding-right: 14px; }
+  .model-strip { padding-left: 14px; padding-right: 14px; }
+  td.chains, th.chains { display: none; }
+}
