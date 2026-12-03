@@ -67,6 +67,14 @@ function copyDir(from: string, to: string): string[] {
 
 const pageFiles = copyDir(join(root, 'dashboard'), join(outDir, 'dashboard'));
 if (!pageFiles.includes('index.html')) fail('dashboard/ holds no index.html', 1);
+if (pageFiles.length > DASHBOARD_CAPS.max_files) {
+  fail(`dashboard/ holds ${pageFiles.length} files — the cap is ${DASHBOARD_CAPS.max_files}`, 1);
+}
+let pageBytes = 0;
+for (const name of pageFiles) pageBytes += statSync(join(root, 'dashboard', name)).size;
+if (pageBytes > DASHBOARD_CAPS.max_bytes) {
+  fail(`dashboard/ totals ${pageBytes} bytes — the cap is ${DASHBOARD_CAPS.max_bytes}`, 1);
+}
 
 const shots = copyDir(join(root, 'screenshots'), join(outDir, 'screenshots'));
 if (shots.length < 3 || shots.length > SCREENSHOT_CAPS.max) {
@@ -74,6 +82,10 @@ if (shots.length < 3 || shots.length > SCREENSHOT_CAPS.max) {
 }
 for (const name of shots) {
   if (!IMAGE_NAME.test(name)) fail(`screenshots/${name}: names are letters, digits and . _ -, 1 to 128 characters`, 1);
+  const bytes = statSync(join(root, 'screenshots', name)).size;
+  if (bytes > SCREENSHOT_CAPS.max_bytes) {
+    fail(`screenshots/${name} is ${bytes} bytes — the cap is ${SCREENSHOT_CAPS.max_bytes} per image`, 1);
+  }
 }
 
 // The dossier goes last: the scorer rebuilds it from this same output and compares bytes.
